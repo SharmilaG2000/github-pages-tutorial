@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host Your Website on GitHub Pages</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #667eea;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.5s;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin: 25px 0 15px;
+            font-size: 1.5em;
+        }
+
+        .step {
+            background: #f8f9ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            display: block;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .inline-code {
+            background: #e8e8e8;
+            color: #d63384;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            display: inline;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        .demo-box {
+            background: #f8f9ff;
+            border: 2px dashed #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9ff;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Host Your Website on GitHub Pages</h1>
+            <p class="subtitle">Learn to deploy static websites for FREE in minutes!</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('intro')">Introduction</button>
+            <button class="tab-btn" onclick="showTab('quick-start')">Quick Start</button>
+            <button class="tab-btn" onclick="showTab('methods')">Hosting Methods</button>
+            <button class="tab-btn" onclick="showTab('custom-domain')">Custom Domain</button>
+            <button class="tab-btn" onclick="showTab('advanced')">Advanced Tips</button>
+            <button class="tab-btn" onclick="showTab('troubleshooting')">Troubleshooting</button>
+        </div>
+
+        <!-- Introduction Section -->
+        <div id="intro" class="content-section active">
+            <h2>What is GitHub Pages?</h2>
+            <p>GitHub Pages is a <strong>free hosting service</strong> that turns your GitHub repository into a live website. It's perfect for:</p>
+            <ul>
+                <li>Personal portfolios</li>
+                <li>Project documentation</li>
+                <li>Blogs</li>
+                <li>Landing pages</li>
+                <li>Any static website (HTML, CSS, JavaScript)</li>
+            </ul>
+
+            <h3>✨ Key Benefits</h3>
+            <div class="step">
+                <strong>🆓 Completely Free</strong> - No hosting costs, no server management
+            </div>
+            <div class="step">
+                <strong>🚀 Easy Deployment</strong> - Push code to GitHub, website updates automatically
+            </div>
+            <div class="step">
+                <strong>🔒 HTTPS by Default</strong> - Secure SSL certificates included
+            </div>
+            <div class="step">
+                <strong>🌐 Custom Domains Supported</strong> - Use your own domain name
+            </div>
+
+            <div class="note">
+                <strong>📝 Note:</strong> GitHub Pages is for static websites only. It doesn't support server-side languages like PHP, Python, or databases. But you can use JavaScript frameworks like React, Vue, or Angular!
+            </div>
+
+            <h3>What You'll Need</h3>
+            <ul>
+                <li>A GitHub account (free)</li>
+                <li>Basic knowledge of HTML/CSS</li>
+                <li>Git installed on your computer (optional but recommended)</li>
+            </ul>
+        </div>
+
+        <!-- Quick Start Section -->
+        <div id="quick-start" class="content-section">
+            <h2>Quick Start: Your First Website in 5 Minutes</h2>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Create a New Repository</strong>
+                <ul>
+                    <li>Go to <a href="https://github.com" target="_blank">github.com</a> and sign in</li>
+                    <li>Click the <span class="inline-code">+</span> icon → <span class="inline-code">New repository</span></li>
+                    <li>Name it: <span class="inline-code">your-username.github.io</span></li>
+                    <li>Check "Add a README file"</li>
+                    <li>Click <span class="inline-code">Create repository</span></li>
+                </ul>
+            </div>
+
+            <div class="note">
+                <strong>💡 Pro Tip:</strong> If you name your repo <span class="inline-code">username.github.io</span>, it becomes your main site at that URL. Other repos will be at <span class="inline-code">username.github.io/repo-name</span>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Add Your HTML File</strong>
+                <ul>
+                    <li>Click <span class="inline-code">Add file</span> → <span class="inline-code">Create new file</span></li>
+                    <li>Name it: <span class="inline-code">index.html</span></li>
+                    <li>Add this simple HTML:</li>
+                </ul>
+                <code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First GitHub Pages Site&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        h1 { font-size: 3em; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;🎉 Hello, World!&lt;/h1&gt;
+    &lt;p&gt;Welcome to my GitHub Pages website!&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code>
+                <li>Click <span class="inline-code">Commit changes</span></li>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Enable GitHub Pages</strong>
+                <ul>
+                    <li>Go to repository <span class="inline-code">Settings</span></li>
+                    <li>Click <span class="inline-code">Pages</span> in the left sidebar</li>
+                    <li>Under "Source", select <span class="inline-code">main</span> branch</li>
+                    <li>Click <span class="inline-code">Save</span></li>
+                </ul>
+            </div>
+
+            <div class="success">
+                <strong>🎊 Congratulations!</strong> Your website is now live at <span class="inline-code">https://your-username.github.io</span>
+                <br><br>
+                <em>Note: It may take 1-2 minutes to go live the first time.</em>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Update Your Website</strong>
+                <p>Any time you want to update your site:</p>
+                <ul>
+                    <li>Edit files directly on GitHub, OR</li>
+                    <li>Clone the repo, make changes locally, and push</li>
+                    <li>Changes appear within seconds!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Methods Section -->
+        <div id="methods" class="content-section">
+            <h2>Three Ways to Host on GitHub Pages</h2>
+
+            <h3>Method 1: User/Organization Site</h3>
+            <div class="step">
+                <strong>Repository Name:</strong> <span class="inline-code">username.github.io</span>
+                <br>
+                <strong>URL:</strong> <span class="inline-code">https://username.github.io</span>
+                <br>
+                <strong>Best For:</strong> Personal portfolio, main website
+                <br><br>
+                <em>You can only have ONE user site per account.</em>
+            </div>
+
+            <h3>Method 2: Project Site (Branch Method)</h3>
+            <div class="step">
+                <strong>Repository Name:</strong> Any name (e.g., <span class="inline-code">my-project</span>)
+                <br>
+                <strong>URL:</strong> <span class="inline-code">https://username.github.io/my-project</span>
+                <br>
+                <strong>Setup:</strong>
+                <ul>
+                    <li>Create repository with any name</li>
+                    <li>Add your website files to <span class="inline-code">main</span> branch</li>
+                    <li>Go to Settings → Pages</li>
+                    <li>Select <span class="inline-code">main</span> branch as source</li>
+                </ul>
+                <strong>Best For:</strong> Project documentation, demos
+            </div>
+
+            <h3>Method 3: Project Site (Docs Folder)</h3>
+            <div class="step">
+                <strong>Repository Name:</strong> Any name
+                <br>
+                <strong>URL:</strong> <span class="inline-code">https://username.github.io/repo-name</span>
+                <br>
+                <strong>Setup:</strong>
+                <ul>
+                    <li>Create a <span class="inline-code">docs/</span> folder in your repo</li>
+                    <li>Put your website files inside <span class="inline-code">docs/</span></li>
+                    <li>Go to Settings → Pages</li>
+                    <li>Select <span class="inline-code">main</span> branch and <span class="inline-code">/docs</span> folder</li>
+                </ul>
+                <strong>Best For:</strong> Projects where code and docs live together
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Repo Name</th>
+                        <th>URL Pattern</th>
+                        <th>Limit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>User Site</td>
+                        <td>username.github.io</td>
+                        <td>username.github.io</td>
+                        <td>1 per account</td>
+                    </tr>
+                    <tr>
+                        <td>Project Site</td>
+                        <td>any-name</td>
+                        <td>username.github.io/any-name</td>
+                        <td>Unlimited</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Custom Domain Section -->
+        <div id="custom-domain" class="content-section">
+            <h2>Using a Custom Domain</h2>
+            <p>Want to use your own domain like <span class="inline-code">www.mysite.com</span> instead of <span class="inline-code">username.github.io</span>?</p>
+
+            <h3>Step-by-Step Setup</h3>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Buy a Domain</strong>
+                <p>Purchase from domain registrars like:</p>
+                <ul>
+                    <li>Namecheap</li>
+                    <li>GoDaddy</li>
+                    <li>Google Domains</li>
+                    <li>Cloudflare</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Configure DNS Records</strong>
+                <p>In your domain registrar's DNS settings, add these records:</p>
+                
+                <strong>For apex domain (example.com):</strong>
+                <code>A Record:
+@ → 185.199.108.153
+@ → 185.199.109.153
+@ → 185.199.110.153
+@ → 185.199.111.153</code>
+
+                <strong>For www subdomain (www.example.com):</strong>
+                <code>CNAME Record:
+www → your-username.github.io</code>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Configure GitHub Pages</strong>
+                <ul>
+                    <li>Go to repository Settings → Pages</li>
+                    <li>Under "Custom domain", enter: <span class="inline-code">www.example.com</span></li>
+                    <li>Click <span class="inline-code">Save</span></li>
+                    <li>Check "Enforce HTTPS" (wait a few minutes for SSL)</li>
+                </ul>
+            </div>
+
+            <div class="note">
+                <strong>⏱️ DNS Propagation:</strong> Changes may take 24-48 hours to fully propagate worldwide. Be patient!
+            </div>
+
+            <div class="success">
+                <strong>✅ Verification:</strong> Once set up, both <span class="inline-code">example.com</span> and <span class="inline-code">www.example.com</span> will redirect to your site with HTTPS!
+            </div>
+        </div>
+
+        <!-- Advanced Section -->
+        <div id="advanced" class="content-section">
+            <h2>Advanced Tips & Tricks</h2>
+
+            <h3>1. Using Jekyll (Static Site Generator)</h3>
+            <div class="step">
+                <p>GitHub Pages supports Jekyll by default. Create a <span class="inline-code">_config.yml</span> file:</p>
+                <code>title: My Awesome Site
+description: A website built with Jekyll
+theme: minima</code>
+                <p>Jekyll automatically converts Markdown files to HTML and supports themes!</p>
+            </div>
+
+            <h3>2. Custom 404 Page</h3>
+            <div class="step">
+                <p>Create a file named <span class="inline-code">404.html</span> in your repo root:</p>
+                <code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;404 - Page Not Found&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Oops! Page not found&lt;/h1&gt;
+    &lt;p&gt;&lt;a href="/"&gt;Go back home&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code>
+            </div>
+
+            <h3>3. Deploy React/Vue/Angular Apps</h3>
+            <div class="step">
+                <strong>For React (create-react-app):</strong>
+                <ol>
+                    <li>Add to <span class="inline-code">package.json</span>:</li>
+                </ol>
+                <code>"homepage": "https://username.github.io/repo-name"</code>
+                <ol start="2">
+                    <li>Build your app:</li>
+                </ol>
+                <code>npm run build</code>
+                <ol start="3">
+                    <li>Deploy the <span class="inline-code">build/</span> folder to GitHub</li>
+                    <li>Or use <span class="inline-code">gh-pages</span> package for automation:</li>
+                </ol>
+                <code>npm install --save-dev gh-pages
+npm run deploy</code>
+            </div>
+
+            <h3>4. GitHub Actions for Auto-Deployment</h3>
+            <div class="step">
+                <p>Create <span class="inline-code">.github/workflows/deploy.yml</span>:</p>
+                <code>name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build</code>
+            </div>
+
+            <h3>5. Environment Variables & Secrets</h3>
+            <div class="warning">
+                <strong>⚠️ Security Warning:</strong> Never commit API keys or secrets to public repos! Everything in your GitHub Pages site is publicly visible in the repo.
+                <br><br>
+                For API keys, use environment variables during build time or serverless functions (Netlify Functions, Vercel, etc.)
+            </div>
+
+            <h3>6. SEO Optimization</h3>
+            <div class="step">
+                <p>Add these meta tags to your <span class="inline-code">index.html</span>:</p>
+                <code>&lt;head&gt;
+    &lt;title&gt;Your Page Title&lt;/title&gt;
+    &lt;meta name="description" content="Your page description"&gt;
+    &lt;meta property="og:title" content="Your Page Title"&gt;
+    &lt;meta property="og:description" content="Your description"&gt;
+    &lt;meta property="og:image" content="https://your-site.com/image.jpg"&gt;
+    &lt;meta name="twitter:card" content="summary_large_image"&gt;
+&lt;/head&gt;</code>
+            </div>
+        </div>
+
+        <!-- Troubleshooting Section -->
+        <div id="troubleshooting" class="content-section">
+            <h2>Common Issues & Solutions</h2>
+
+            <h3>❌ Problem: Site not loading (404 error)</h3>
+            <div class="step">
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Wait 1-2 minutes for initial deployment</li>
+                    <li>Check that you have an <span class="inline-code">index.html</span> file</li>
+                    <li>Verify GitHub Pages is enabled in Settings → Pages</li>
+                    <li>Check the branch selected matches where your files are</li>
+                </ul>
+            </div>
+
+            <h3>❌ Problem: CSS/JS files not loading</h3>
+            <div class="step">
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Use relative paths: <span class="inline-code">./style.css</span> not <span class="inline-code">/style.css</span></li>
+                    <li>For project sites, include repo name in paths:</li>
+                </ul>
+                <code>&lt;link rel="stylesheet" href="/repo-name/style.css"&gt;</code>
+                <ul>
+                    <li>Or use absolute URLs</li>
+                </ul>
+            </div>
+
+            <h3>❌ Problem: Changes not showing up</h3>
+            <div class="step">
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Clear browser cache (Ctrl+Shift+R or Cmd+Shift+R)</li>
+                    <li>Wait 30-60 seconds for GitHub to rebuild</li>
+                    <li>Check Actions tab for build errors</li>
+                    <li>Try incognito/private browsing mode</li>
+                </ul>
+            </div>
+
+            <h3>❌ Problem: Custom domain not working</h3>
+            <div class="step">
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Verify DNS records are correct (use DNS checker tools)</li>
+                    <li>Wait 24-48 hours for DNS propagation</li>
+                    <li>Make sure <span class="inline-code">CNAME</span> file exists in repo root with your domain</li>
+                    <li>Don't enable "Enforce HTTPS" until DNS is fully propagated</li>
+                </ul>
+            </div>
+
+            <h3>❌ Problem: Images not displaying</h3>
+            <div class="step">
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Check file names match exactly (case-sensitive)</li>
+                    <li>Use relative paths: <span class="inline-code">./images/photo.jpg</span></li>
+                    <li>Ensure images are committed to the repo</li>
+                    <li>Check file size isn't too large (keep under 10MB)</li>
+                </ul>
+            </div>
+
+            <h3>❌ Problem: Build failures</h3>
+            <div class="step">
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Check the Actions tab for error details</li>
+                    <li>Validate Jekyll syntax if using Jekyll</li>
+                    <li>Remove any unsupported Jekyll plugins</li>
+                    <li>Check <span class="inline-code">_config.yml</span> for syntax errors</li>
+                </ul>
+            </div>
+
+            <div class="success">
+                <strong>💡 Pro Debugging Tips:</strong>
+                <ul>
+                    <li>Check browser console for errors (F12)</li>
+                    <li>Use Chrome DevTools Network tab to see which files fail to load</li>
+                    <li>Test locally first before pushing to GitHub</li>
+                    <li>Keep your repo public (private repos have limited GitHub Pages features on free plans)</li>
+                </ul>
+            </div>
+
+            <h3>Need More Help?</h3>
+            <div class="demo-box">
+                <p><strong>Resources:</strong></p>
+                <a href="https://docs.github.com/en/pages" target="_blank" class="btn">GitHub Pages Docs</a>
+                <a href="https://github.community" target="_blank" class="btn">GitHub Community</a>
+            </div>
+        </div>
+
+        <footer>
+            <h3>🎓 You're Now a GitHub Pages Expert!</h3>
+            <p>Start building your website today and share it with the world.</p>
+            <p style="margin-top: 15px; color: #666;">
+                <strong>Quick Checklist:</strong><br>
+                ✅ Create repository<br>
+                ✅ Add index.html<br>
+                ✅ Enable GitHub Pages<br>
+                ✅ Share your URL!
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(tabId).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
